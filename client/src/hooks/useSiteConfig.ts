@@ -34,9 +34,9 @@ export function useSiteConfig() {
         pageSize: Number.isFinite(parsedPageSize) ? parsedPageSize : 5,
         headerBehavior: config.get<string>(SITE_CONFIG_KEYS.headerBehavior) || "fixed",
         feedLayout: normalizeFeedLayout(config.get<string>(SITE_CONFIG_KEYS.feedLayout) || "list"),
-        feedCardVariant: normalizeFeedCardVariant(config.get<string>(SITE_CONFIG_KEYS.feedCardVariant) || "default"),
-        headerLayout: config.get<string>(SITE_CONFIG_KEYS.headerLayout) || "classic",
-        themeColor: config.get<string>(SITE_CONFIG_KEYS.themeColor) || "#fc466b",
+        feedCardVariant: normalizeFeedCardVariant(config.get<string>(SITE_CONFIG_KEYS.feedCardVariant) || "window"),
+        headerLayout: config.get<string>(SITE_CONFIG_KEYS.headerLayout) || "cz",
+        themeColor: config.get<string>(SITE_CONFIG_KEYS.themeColor) || "#3b72f0",
     };
 }
 

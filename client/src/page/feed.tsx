@@ -188,6 +188,14 @@ export function FeedPage({ id, TOC, clean }: { id: string, TOC: () => JSX.Elemen
                 className="rounded-2xl bg-w m-2 px-6 py-4"
                 aria-label={feed.title ?? "Unnamed"}
               >
+                {/* cz 风格的窗口标题栏，只在 cz 布局下显示（见 cz-theme.css） */}
+                <div className="cz-bar cz-article-bar" aria-hidden="true">
+                  <span className="cz-bar-t">
+                    {id === "about" ? "ABOUT.TXT" : "POST.TXT"}
+                    <small>{new Date(feed.createdAt).toLocaleDateString()}</small>
+                  </span>
+                  <span className="cz-dots"><i /><i /><i /></span>
+                </div>
                 <div className="flex justify-between">
                   <div>
                     <div className="mt-1 mb-1 flex gap-1">

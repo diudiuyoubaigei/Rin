@@ -1,4 +1,4 @@
-export const HEADER_LAYOUT_OPTIONS = ["classic", "compact"] as const;
+export const HEADER_LAYOUT_OPTIONS = ["cz", "classic", "compact"] as const;
 export const HEADER_BEHAVIOR_OPTIONS = ["fixed", "static", "reveal"] as const;
 
 export type HeaderLayoutOption = (typeof HEADER_LAYOUT_OPTIONS)[number];
@@ -9,7 +9,7 @@ export function normalizeHeaderLayout(value: string | undefined | null): HeaderL
     return value as HeaderLayoutOption;
   }
 
-  return "classic";
+  return "cz";
 }
 
 export function normalizeHeaderBehavior(value: string | undefined | null): HeaderBehaviorOption {

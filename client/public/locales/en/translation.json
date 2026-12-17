@@ -458,10 +458,12 @@
       "title": "Header layout",
       "desc": "Choose how the site header is arranged on desktop screens and preview each style below",
       "options": {
+        "cz": "cz windows",
         "classic": "Classic centered",
         "compact": "Minimal"
       },
       "preview": {
+        "cz": "Folder-tab header like the cz.ax homepage, with a sponsor slot on top.",
         "classic": "Brand, centered navigation, and actions stay balanced like the current header.",
         "compact": "A text-first header with almost no decoration, keeping only the essential information."
       }
@@ -479,10 +481,12 @@
       "title": "Feed card style",
       "desc": "Choose the visual treatment used by article cards across feed, search, and tag lists",
       "options": {
+        "window": "cz window",
         "default": "Default",
         "editorial": "Editorial"
       },
       "preview": {
+        "window": "Retro window cards: colored title bar, thin ink border and a pixel-font date.",
         "default": "The current compact card with a simple surface and minimal framing.",
         "editorial": "A more expressive card with a tinted surface, stronger hierarchy, and gallery-like framing."
       }
