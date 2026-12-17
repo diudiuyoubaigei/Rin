@@ -346,15 +346,19 @@ html.cz-skin[data-color-mode="dark"] .cz-sponsor-in {
   background: var(--cz-line);
 }
 
+/* 品牌和工具一行，标签单独一行，标签多了也不会被搜索框挡住 */
 .cz-tabs-in {
   width: min(100%, var(--cz-width));
   margin: 0 auto;
   padding: 10px max(3vw, 14px) 0;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: "brand tabs tools";
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand tools"
+    "tabs tabs";
   align-items: end;
   column-gap: 18px;
+  row-gap: 4px;
 }
 
 .cz-brand {
@@ -619,17 +623,6 @@ html.cz-skin[data-color-mode="dark"] .cz-sponsor-in {
 .cz-tool-slot i {
   font-size: 18px;
   color: var(--cz-ink) !important;
-}
-
-/* 窄一点的屏幕：品牌和工具一行，标签单独一行 */
-@media (max-width: 1180px) {
-  .cz-tabs-in {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "brand tools"
-      "tabs tabs";
-    row-gap: 4px;
-  }
 }
 
 @media (max-width: 760px) {
