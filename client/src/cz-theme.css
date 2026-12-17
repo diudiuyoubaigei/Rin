@@ -241,8 +241,9 @@ html.cz-skin[data-color-mode="dark"] .cz-sponsor-in {
 
 .cz-sponsor-name {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 8px;
   font: 700 22px/1.25 var(--cz-sans);
   color: var(--cz-ink);
 }

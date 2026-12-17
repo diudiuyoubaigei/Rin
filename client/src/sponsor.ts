@@ -24,8 +24,8 @@ export const SPONSOR: SponsorConfig = {
   enabled: true,
   label: "SPONSOR",
   name: "8v小屋",
-  tagline: "本站赞助 · cz 自家的机场，需要的话来看看",
-  badges: ["赞助"],
+  tagline: "8v 家的机场 · 高速稳定，AI 和流媒体都能解锁",
+  badges: ["高速", "AI 解锁", "流媒体解锁"],
   cta: "去看看",
   url: "https://8v.nz",
 };
