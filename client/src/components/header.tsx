@@ -4,6 +4,7 @@ import { Padding } from "./padding";
 import { useSiteConfig } from "../hooks/useSiteConfig";
 import { getHeaderLayoutDefinition } from "./site-header/layout-registry";
 import { normalizeHeaderBehavior, normalizeHeaderLayout } from "./site-header/layout-options";
+import { SponsorBanner } from "./sponsor-banner";
 
 export function Header({ children }: { children?: React.ReactNode }) {
   const profile = useContext(ProfileContext);
@@ -58,6 +59,22 @@ export function Header({ children }: { children?: React.ReactNode }) {
       window.removeEventListener("resize", setHeaderScrollOffset);
     };
   }, [headerBehavior, headerLayout]);
+
+  if (headerLayout === "cz") {
+    // cz 风格：最上面是赞助位（跟着页面滚走），下面的文件夹标签栏吸在顶部
+    const czBarClassName =
+      headerBehavior === "static"
+        ? "cz-header"
+        : `cz-header cz-header-sticky${headerBehavior === "reveal" && !isRevealed ? " cz-header-hidden" : ""}`;
+    return (
+      <>
+        <SponsorBanner />
+        <div ref={headerRef} className={czBarClassName}>
+          {layoutDefinition.renderDesktop({ children, profile, siteConfig, behavior: headerBehavior, isAtTop })}
+        </div>
+      </>
+    );
+  }
 
   const useTopHeader = layoutDefinition.kind === "top";
   const headerPaddingClassName = headerLayout === "compact" ? "mx-0 mt-0" : "mx-4 mt-4";

@@ -98,7 +98,7 @@ export function Settings() {
   const hasUnsavedChanges = !areSettingsDraftsEqual(draft, initialDraft);
   const themeColorValue = normalizeThemeColor(String(clientConfig.get("theme.color") ?? "#fc466b"));
   const feedLayoutValue = normalizeFeedLayout(String(clientConfig.get("feed.layout") ?? "list"));
-  const feedCardVariantValue = normalizeFeedCardVariant(String(clientConfig.get("feed.card_variant") ?? "default"));
+  const feedCardVariantValue = normalizeFeedCardVariant(String(clientConfig.get("feed.card_variant") ?? "window"));
   const previewSiteName = String(clientConfig.get("site.name") ?? clientConfig.default("site.name") ?? "Rin");
   const previewSiteAvatar = String(clientConfig.get("site.avatar") ?? clientConfig.default("site.avatar") ?? "");
 
@@ -239,7 +239,7 @@ export function Settings() {
                 }
                 action={
                   <SearchableSelect
-                    value={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "classic"))}
+                    value={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "cz"))}
                     onChange={(value) => {
                       setConfigValue("client", "header.layout", value);
                     }}
@@ -264,7 +264,7 @@ export function Settings() {
                         themeColor: themeColorValue,
                       }}
                       layout={value}
-                      selected={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "classic")) === value}
+                      selected={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "cz")) === value}
                       title={t(`settings.header_layout.options.${value}`)}
                       description={t(`settings.header_layout.preview.${value}`)}
                       onClick={() => {

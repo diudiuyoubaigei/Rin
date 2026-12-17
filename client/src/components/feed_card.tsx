@@ -15,7 +15,9 @@ function FeedCardImage({ src, variant }: { src: string; variant: FeedCardVariant
     const { failed, imageRef, loaded, onError, onLoad } = useImageLoadState(cleanSrc);
     const aspectRatio = width && height ? `${width} / ${height}` : "16 / 9";
     const imageFrameClass =
-        variant === "editorial"
+        variant === "window"
+            ? "relative flex max-h-72 w-full flex-row items-center overflow-hidden"
+            : variant === "editorial"
             ? "relative flex max-h-80 w-full flex-row items-center overflow-hidden rounded-[20px]"
             : "relative mb-2 flex max-h-80 w-full flex-row items-center overflow-hidden rounded-xl";
 
@@ -72,6 +74,13 @@ const FEED_CARD_STYLES: Record<
         title: string;
     }
 > = {
+    window: {
+        card: "cz-win cz-card",
+        imageWrap: "cz-card-img",
+        meta: "cz-card-meta",
+        summary: "cz-card-summary",
+        title: "cz-card-title",
+    },
     default: {
         card: "my-2 inline-block w-full break-inside-avoid rounded-2xl bg-w p-6 duration-300 bg-button",
         imageWrap: "",
@@ -109,7 +118,20 @@ export function FeedCard({ id, title, avatar, draft, listed, top, summary, hasht
     const safeHashtags = Array.isArray(hashtags) ? hashtags : [];
     const activeVariant = normalizeFeedCardVariant(variant ?? siteConfig.feedCardVariant);
     const styles = FEED_CARD_STYLES[activeVariant];
-    const body = (
+    const body = activeVariant === "window" ? (
+        <WindowFeedCard
+            id={id}
+            title={title}
+            avatar={avatar}
+            draft={draft}
+            listed={listed}
+            top={top}
+            summary={summary}
+            hashtags={safeHashtags}
+            createdAt={createdAt}
+            updatedAt={updatedAt}
+        />
+    ) : (
         <div className={styles.card}>
             {avatar ? (
                 <div className={styles.imageWrap}>
@@ -146,4 +168,71 @@ export function FeedCard({ id, title, avatar, draft, listed, top, summary, hasht
     );
 
     return preview ? body : <Link href={`/feed/${id}`} target="_blank" rel="noopener noreferrer" className="block min-w-0 w-full">{body}</Link>;
+}
+
+const CZ_BAR_COLORS = ["var(--cz-blue)", "var(--cz-mint)", "var(--cz-pink)", "var(--cz-yellow)"];
+
+function czBarColor(seed: string) {
+    let hash = 0;
+    for (let i = 0; i < seed.length; i++) {
+        hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+    }
+    return CZ_BAR_COLORS[hash % CZ_BAR_COLORS.length];
+}
+
+function czDate(value: Date | string) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** cz 风格的文章卡片：带彩色标题栏的小窗口 */
+function WindowFeedCard({ id, title, avatar, draft, listed, top, summary, hashtags, createdAt, updatedAt }: Omit<FeedCardProps, "preview" | "variant" | "hashtags"> & { hashtags: { id: number, name: string }[] }) {
+    const { t } = useTranslation();
+    const styles = FEED_CARD_STYLES.window;
+    const edited = new Date(createdAt).getTime() !== new Date(updatedAt).getTime();
+
+    return (
+        <article className={styles.card} style={{ ["--c" as string]: czBarColor(String(id)) }}>
+            <div className="cz-bar">
+                <span className="cz-bar-t">
+                    <time dateTime={new Date(createdAt).toISOString()} title={new Date(createdAt).toLocaleString()}>{czDate(createdAt)}</time>
+                    {top === 1 ? <small>{t("article.top.title")}</small> : null}
+                </span>
+                <span className="cz-dots" aria-hidden="true"><i /><i /><i /></span>
+            </div>
+            {avatar ? (
+                <div className={styles.imageWrap}>
+                    <FeedCardImage src={avatar} variant="window" />
+                </div>
+            ) : null}
+            <div className="cz-card-in">
+                <h2 className={styles.title}>{title}</h2>
+                {(draft === 1 || listed === 0 || edited) ? (
+                    <p className={styles.meta}>
+                        {draft === 1 && <span className="cz-pill">{t("draft")}</span>}
+                        {listed === 0 && <span className="cz-pill">{t("unlisted")}</span>}
+                        {edited && (
+                            <span title={new Date(updatedAt).toLocaleString()}>
+                                {t("feed_card.updated$time", { time: timeago(updatedAt) })}
+                            </span>
+                        )}
+                    </p>
+                ) : null}
+                {summary ? <p className={styles.summary}>{summary}</p> : null}
+                <div className="cz-card-foot">
+                    <div className="cz-card-tags">
+                        {hashtags.map(({ name }, index) => (
+                            <HashTag key={index} name={name} />
+                        ))}
+                    </div>
+                    <span className="cz-card-go" aria-hidden="true">
+                        READ
+                        <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                    </span>
+                </div>
+            </div>
+        </article>
+    );
 }
